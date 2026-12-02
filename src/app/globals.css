@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --astro-bg: #070B14;
+  --astro-surface: #0D1424;
+  --astro-card: #111A2E;
+  --astro-card-hover: #16223B;
+  --astro-border: rgba(99, 102, 241, 0.24);
+  --astro-accent: #6366f1;
+  --astro-accent-cyan: #22d3ee;
+  --astro-accent-soft: rgba(99, 102, 241, 0.16);
+  --astro-text: #f1f5f9;
+  --astro-text-muted: #94a3b8;
+  --astro-danger: #f87171;
+  --astro-warning: #fbbf24;
+  --astro-success: #34d399;
+}
+
+.night-red {
+  --astro-bg: #120404;
+  --astro-surface: #1b0606;
+  --astro-card: #240808;
+  --astro-card-hover: #2e0b0b;
+  --astro-border: rgba(239, 68, 68, 0.34);
+  --astro-accent: #ef4444;
+  --astro-accent-cyan: #f87171;
+  --astro-accent-soft: rgba(239, 68, 68, 0.18);
+  --astro-text: #fecaca;
+  --astro-text-muted: #f87171;
+  --astro-danger: #ef4444;
+  --astro-warning: #f87171;
+  --astro-success: #fca5a5;
+}
+
+@theme inline {
+  --color-background: var(--astro-bg);
+  --color-foreground: var(--astro-text);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: var(--astro-bg);
+  color: var(--astro-text);
+  font-family: var(--font-sans);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Preserve night vision on images when red-light mode is active */
+.night-red .astro-sky-image {
+  filter: sepia(100%) hue-rotate(-50deg) saturate(260%) brightness(0.8);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--astro-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--astro-border);
+  border-radius: 9999px;
+}
